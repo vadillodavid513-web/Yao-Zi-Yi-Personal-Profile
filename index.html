@@ -337,6 +337,67 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 768px) { .edu-grid { grid-template-columns: 1fr; } }
 
 /* ============================================================
+   GALLERY
+   ============================================================ */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.gallery-item {
+  position: relative; cursor: pointer; overflow: hidden;
+  background: #fff;
+  border-radius: 2px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.gallery-item img {
+  display: block; width: 100%; height: 280px; object-fit: cover;
+  transition: filter 0.35s ease;
+}
+.gallery-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+.gallery-item:hover img { filter: brightness(1.04); }
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.93);
+  display: flex; align-items: center; justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+.lightbox img {
+  max-width: 90vw; max-height: 85vh;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+  animation: zoomIn 0.35s cubic-bezier(0.22,1,0.36,1);
+}
+.lightbox-close {
+  position: absolute; top: 24px; right: 36px;
+  font-size: 2rem; color: rgba(255,255,255,0.6);
+  cursor: pointer; transition: color 0.2s;
+  z-index: 201; line-height: 1; user-select: none;
+}
+.lightbox-close:hover { color: #fff; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes zoomIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+
+/* Title matches rest of site */
+#gallery .section-title {
+  font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+}
+
+@media (max-width: 768px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .gallery-item img { height: 200px; }
+}
+@media (max-width: 480px) {
+  .gallery-item img { height: 160px; }
+}
+
+/* ============================================================
    CONTACT
    ============================================================ */
 .contact-wrap {
@@ -401,7 +462,7 @@ a { color: inherit; text-decoration: none; }
   <div class="nav-links">
     <a href="#projects" data-i18n="nav.projects">项目</a>
     <a href="#internships" data-i18n="nav.internships">实习</a>
-    <a href="#skills" data-i18n="nav.skills">技能</a>
+    <a href="#gallery" data-i18n="nav.gallery">风采</a>
     <a href="#contact" data-i18n="nav.contact">联系</a>
     <a href="简历.pdf" style="opacity:1;font-weight:600;" data-i18n="nav.resume">简历 ↓</a>
     <a href="#" class="lang-btn" id="langToggle" title="Switch Language">EN</a>
@@ -613,40 +674,6 @@ a { color: inherit; text-decoration: none; }
 </section>
 
 <!-- ============================================================
-     SKILLS
-     ============================================================ -->
-<section class="section" id="skills">
-  <p class="section-label" data-i18n="skills.label">Toolkit</p>
-  <h2 class="section-title" data-i18n="skills.title">技能矩阵</h2>
-  <div class="skills-wrap">
-    <div class="skill-cell reveal">
-      <h4 data-i18n="skills.c1">数据 & 分析</h4>
-      <div class="skill-bars">
-        <div class="skill-bar-item"><div class="skill-bar-label"><span>R 语言</span><span>85%</span></div><div class="skill-bar-track"><div class="skill-bar-fill red" style="width:0" data-w="85%"></div></div></div>
-        <div class="skill-bar-item"><div class="skill-bar-label"><span data-i18n="skills.excel">Excel 数据分析</span><span>90%</span></div><div class="skill-bar-track"><div class="skill-bar-fill brown" style="width:0" data-w="90%"></div></div></div>
-        <div class="skill-bar-item"><div class="skill-bar-label"><span data-i18n="skills.bioinfo">生物信息学</span><span>70%</span></div><div class="skill-bar-track"><div class="skill-bar-fill teal" style="width:0" data-w="70%"></div></div></div>
-      </div>
-    </div>
-    <div class="skill-cell reveal">
-      <h4 data-i18n="skills.c2">产品 & 工具</h4>
-      <div class="skill-bars">
-        <div class="skill-bar-item"><div class="skill-bar-label"><span>Figma / Axure</span><span>80%</span></div><div class="skill-bar-track"><div class="skill-bar-fill red" style="width:0" data-w="80%"></div></div></div>
-        <div class="skill-bar-item"><div class="skill-bar-label"><span data-i18n="skills.pm">项目管理系统</span><span>88%</span></div><div class="skill-bar-track"><div class="skill-bar-fill brown" style="width:0" data-w="88%"></div></div></div>
-        <div class="skill-bar-item"><div class="skill-bar-label"><span>Claude Code / AI</span><span>82%</span></div><div class="skill-bar-track"><div class="skill-bar-fill teal" style="width:0" data-w="82%"></div></div></div>
-      </div>
-    </div>
-    <div class="skill-cell reveal">
-      <h4 data-i18n="skills.c3">实验 & 其他</h4>
-      <div class="skill-bars">
-        <div class="skill-bar-item"><div class="skill-bar-label"><span data-i18n="skills.molbio">分子生物学实验</span><span>78%</span></div><div class="skill-bar-track"><div class="skill-bar-fill dark" style="width:0" data-w="78%"></div></div></div>
-        <div class="skill-bar-item"><div class="skill-bar-label"><span>Java / Git</span><span>65%</span></div><div class="skill-bar-track"><div class="skill-bar-fill dark" style="width:0" data-w="65%"></div></div></div>
-        <div class="skill-bar-item"><div class="skill-bar-label"><span data-i18n="skills.prd">PRD / 文档撰写</span><span>92%</span></div><div class="skill-bar-track"><div class="skill-bar-fill dark" style="width:0" data-w="92%"></div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
      EDUCATION
      ============================================================ -->
 <section class="section" id="education">
@@ -675,6 +702,41 @@ a { color: inherit; text-decoration: none; }
         <li data-i18n="edu.s2.l4">省大学生运动会网球单项全省第四</li>
       </ul>
     </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALLERY
+     ============================================================ -->
+<section class="section" id="gallery">
+  <p class="section-label" data-i18n="gallery.label">Gallery</p>
+  <h2 class="section-title" data-i18n="gallery.title">个人风采</h2>
+
+  <div class="gallery-grid">
+    <div class="gallery-item reveal" onclick="openLightbox('gallery-1.jpg')">
+      <img src="gallery-1.jpg" alt="个人风采" loading="lazy">
+    </div>
+    <div class="gallery-item reveal" onclick="openLightbox('gallery-2.jpg')">
+      <img src="gallery-2.jpg" alt="个人风采" loading="lazy">
+    </div>
+    <div class="gallery-item reveal" onclick="openLightbox('gallery-3.jpg')">
+      <img src="gallery-3.jpg" alt="个人风采" loading="lazy">
+    </div>
+    <div class="gallery-item reveal" onclick="openLightbox('gallery-4.jpg')">
+      <img src="gallery-4.jpg" alt="个人风采" loading="lazy">
+    </div>
+    <div class="gallery-item reveal" onclick="openLightbox('gallery-5.jpg')">
+      <img src="gallery-5.jpg" alt="个人风采" loading="lazy">
+    </div>
+    <div class="gallery-item reveal" onclick="openLightbox('gallery-6.jpg')">
+      <img src="gallery-6.jpg" alt="个人风采" loading="lazy">
+    </div>
+  </div>
+
+  <!-- Lightbox overlay -->
+  <div class="lightbox" id="lightbox" style="display:none;" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()">
   </div>
 </section>
 
@@ -720,7 +782,7 @@ a { color: inherit; text-decoration: none; }
 (function() {
   var dict = {
     zh: {
-      'nav.projects':'项目','nav.internships':'实习','nav.skills':'技能','nav.contact':'联系','nav.resume':'简历 ↓',
+      'nav.projects':'项目','nav.internships':'实习','nav.gallery':'风采','nav.skills':'技能','nav.contact':'联系','nav.resume':'简历 ↓',
       'hero.title':'从基因序列<br>到产品矩阵','hero.cta':'查看核心项目',
       'projects.label':'Core Projects','projects.title':'京东金融 · 项目管理实战',
       'star.s':'S — 情境','star.t':'T — 任务','star.a':'A — 行动','star.r':'R — 成果',
@@ -742,6 +804,7 @@ a { color: inherit; text-decoration: none; }
       'research.label':'🧬 学术研究背景',
       'research.r1.title':'奶牛乳腺炎中药替代品研发','research.r1.desc':'基于红景天提取物开发新型中药制剂，组建 7 人团队完成 37 头奶牛临床测试。治愈率 76%，药残风险降为传统方法 20%。','research.r1.meta':'首农集团合作 · 省级优秀项目 · 发表论文一篇',
       'research.r2.title':'RUBY-Cd 响应可视化报告系统','research.r2.desc':'利用 Cd 敏感启动子驱动 RUBY 报告基因在水稻中表达，构建可视化镉检测品系，为低 Cd 水稻分子育种提供新型筛选工具。','research.r2.meta':'武汉大学 · 国家级项目 · 论文投稿中',
+      'gallery.label':'Gallery','gallery.title':'个人风采',
       'str.label':'Core Competencies','str.title':'生物科技 × 产品思维的<br>交叉竞争力',
       'str.c1.title':'产品 & 需求分析','str.c1.desc':'深入一线用户调研，精准识别痛点与市场空白。以科学研究方法论做需求挖掘，产出高价值 PRD 与产品原型。',
       'str.c2.title':'项目管理 & 执行','str.c2.desc':'Scrum、WBS、关键路径规划。3 段实习独立管理多项目，100% 里程碑达成率，擅长跨部门资源协调与风险前置识别。',
@@ -770,7 +833,7 @@ a { color: inherit; text-decoration: none; }
       'footer':'© 2026 姚子毅 · 武汉大学遗传学硕士 · Bio-Tech × Product'
     },
     en: {
-      'nav.projects':'Projects','nav.internships':'Internships','nav.skills':'Skills','nav.contact':'Contact','nav.resume':'CV ↓',
+      'nav.projects':'Projects','nav.internships':'Internships','nav.gallery':'Gallery','nav.skills':'Skills','nav.contact':'Contact','nav.resume':'CV ↓',
       'hero.title':'From Gene Sequence<br>to Product Matrix','hero.cta':'View Core Projects',
       'projects.label':'Core Projects','projects.title':'JD Finance · PM in Action',
       'star.s':'S — Situation','star.t':'T — Task','star.a':'A — Action','star.r':'R — Result',
@@ -792,6 +855,7 @@ a { color: inherit; text-decoration: none; }
       'research.label':'🧬 Research Background',
       'research.r1.title':'Anti-Mastitis TCM Development','research.r1.desc':'Developed a novel Rhodiola rosea-based herbal formulation. Led a 7-person team through 37-cow clinical trials. Achieved 76% cure rate; drug residue risk reduced to 20% of conventional methods.','research.r1.meta':'Shounong Group · Provincial Excellence Award · 1 Paper Published',
       'research.r2.title':'RUBY-Cd Visual Biosensor System','research.r2.desc':'Engineered Cd-sensitive promoters to drive RUBY reporter gene expression in rice, constructing a visual cadmium detection line—a novel screening tool for low-Cd rice molecular breeding.','research.r2.meta':'Wuhan University · National Project · Manuscript Under Review',
+      'gallery.label':'Gallery','gallery.title':'Personal Gallery',
       'str.label':'Core Competencies','str.title':'Bio-Tech × Product Mindset<br>Cross-Domain Synergy',
       'str.c1.title':'Product & Demand Analysis','str.c1.desc':'Deep user research from biopharma to fintech. Apply scientific rigor to demand discovery, delivering high-value PRDs and product prototypes.',
       'str.c2.title':'Project Management & Execution','str.c2.desc':'Scrum, WBS, critical path planning. Independently managed multiple projects across 3 internships with 100% milestone completion. Skilled in cross-functional coordination and proactive risk management.',
@@ -976,6 +1040,18 @@ console.log('=== PIXEL HERO INIT ===');
 // Scroll Reveal
 var ro = new IntersectionObserver(function(entries) { entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
 document.querySelectorAll('.reveal').forEach(function(el) { ro.observe(el); });
+
+// ====== LIGHTBOX ======
+function openLightbox(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').style.display = 'none';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
 
 // Skill Bars
 var sb = new IntersectionObserver(function(entries) { entries.forEach(function(e) { if (e.isIntersecting) { var bars = e.target.querySelectorAll('.skill-bar-fill[data-w]'); bars.forEach(function(b) { b.style.width = b.getAttribute('data-w'); }); sb.unobserve(e.target); } }); }, { threshold: 0.3 });
